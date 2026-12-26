@@ -1,22 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
 import { defineConfig } from "tinacms";
-
-// The Tina CLI only loads `.env` / process env, while Next.js loads `.env.local`.
-// Load `.env.local` here too so local `tinacms dev` / `tinacms build` pick up
-// the Tina Cloud credentials that are already configured for Next.js.
-const envLocalPath = path.resolve(process.cwd(), ".env.local");
-if (fs.existsSync(envLocalPath)) {
-  for (const line of fs.readFileSync(envLocalPath, "utf-8").split(/\r?\n/)) {
-    const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/);
-    if (!match) continue;
-    const key = match[1];
-    const value = match[2].trim().replace(/^["']|["']$/g, "");
-    if (process.env[key] === undefined && value !== "") {
-      process.env[key] = value;
-    }
-  }
-}
 
 // Your hosting provider likely exposes this as an environment variable
 const branch =

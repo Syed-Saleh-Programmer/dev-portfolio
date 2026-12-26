@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "tinacms dev -c \"next dev\"",
-    "build": "tinacms build && next build",
+    "dev": "node --env-file-if-exists=.env.local ./node_modules/@tinacms/cli/bin/tinacms dev -c \"next dev\"",
+    "build": "node --env-file-if-exists=.env.local ./node_modules/@tinacms/cli/bin/tinacms build && next build",
     "start": "next start",
     "lint": "eslint"
   },
