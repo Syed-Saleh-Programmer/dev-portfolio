@@ -3,25 +3,27 @@
 import Link from "next/link";
 import { ArrowLeft, MapPin, Calendar } from "lucide-react";
 import { motion } from "framer-motion";
+import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PhotoAlbumModal } from "@/components/PhotoAlbumModal";
+import { TinaRichText } from "@/components/TinaRichText";
 
 export interface AlbumPhoto {
   image: string;
-  caption?: string;
-  rotation?: string;
+  caption?: string | null;
+  rotation?: string | null;
 }
 
 export interface HobbyEntry {
   slug: string;
   title: string;
   category: string;
-  date?: string;
-  location?: string;
-  tagline?: string;
-  stamp?: string;
+  date?: string | null;
+  location?: string | null;
+  tagline?: string | null;
+  stamp: string;
   photos: AlbumPhoto[];
-  body: string;
+  body: TinaMarkdownContent | null;
 }
 
 interface FunClientViewProps {
@@ -124,13 +126,7 @@ export function FunClientView({ hobbies }: FunClientViewProps) {
             )}
 
             {/* Editorial Essay / Story Text */}
-            <div className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-3xl space-y-4 pt-4 font-sans">
-              {hobby.body.split("\n\n").map((para, paraIdx) => (
-                <p key={paraIdx} className="leading-relaxed">
-                  {para}
-                </p>
-              ))}
-            </div>
+            <TinaRichText content={hobby.body} className="max-w-3xl pt-4" />
           </motion.article>
         ))}
       </div>

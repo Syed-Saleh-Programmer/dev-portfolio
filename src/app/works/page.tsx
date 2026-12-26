@@ -1,75 +1,14 @@
-import fs from "fs";
-import path from "path";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ExternalLink, Code2, Sparkles, Layers } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink, Layers } from "lucide-react";
 import { GithubIcon } from "@/components/ui/icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { getWorks } from "@/lib/tina";
 
-interface WorkItem {
-  slug: string;
-  title: string;
-  summary: string;
-  previewImage?: string;
-  liveLink?: string;
-  githubLink?: string;
-  year?: string;
-  role?: string;
-  techStack?: string[];
-  gallery?: { image: string; caption?: string }[];
-}
+// Refresh content from Tina Cloud at most every 60 seconds (ISR).
+export const revalidate = 60;
 
-function loadWorks(): WorkItem[] {
-  const worksDir = path.join(process.cwd(), "content", "works");
-  if (!fs.existsSync(worksDir)) return [];
-
-  const files = fs.readdirSync(worksDir);
-  const items: WorkItem[] = [];
-
-  for (const file of files) {
-    if (!file.endsWith(".mdx") && !file.endsWith(".md")) continue;
-    const content = fs.readFileSync(path.join(worksDir, file), "utf-8");
-    const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-    if (match) {
-      const rawYaml = match[1];
-      const title = rawYaml.match(/title:\s*(.*)/)?.[1]?.trim() || "Untitled Project";
-      const summary = rawYaml.match(/summary:\s*(.*)/)?.[1]?.trim() || "";
-      const previewImage = rawYaml.match(/previewImage:\s*(.*)/)?.[1]?.trim();
-      const liveLink = rawYaml.match(/liveLink:\s*(.*)/)?.[1]?.trim();
-      const githubLink = rawYaml.match(/githubLink:\s*(.*)/)?.[1]?.trim();
-      const year = rawYaml.match(/year:\s*(.*)/)?.[1]?.trim() || "2024";
-      const role = rawYaml.match(/role:\s*(.*)/)?.[1]?.trim();
-
-      const techStackMatches = rawYaml.match(/techStack:[\s\S]*?(?=\n\w+:|$)/);
-      let techStack: string[] = [];
-      if (techStackMatches) {
-        const stackLines = techStackMatches[0].match(/- (.*)/g);
-        if (stackLines) techStack = stackLines.map((s) => s.replace("- ", "").trim());
-      }
-
-      // Count gallery images
-      const galleryMatches = rawYaml.match(/- image:\s*(.*)/g);
-      const gallery = galleryMatches ? galleryMatches.map((m) => ({ image: m.replace("- image:", "").trim() })) : [];
-
-      items.push({
-        slug: file.replace(/\.(mdx|md)$/, ""),
-        title,
-        summary,
-        previewImage,
-        liveLink,
-        githubLink,
-        year,
-        role,
-        techStack,
-        gallery,
-      });
-    }
-  }
-
-  return items;
-}
-
-export default function WorksPage() {
-  const works = loadWorks();
+export default async function WorksPage() {
+  const works = await getWorks();
 
   return (
     <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] px-6 py-14 sm:py-20 max-w-5xl mx-auto font-sans selection:bg-indigo-900 selection:text-white transition-colors duration-300">

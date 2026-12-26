@@ -1,28 +1,26 @@
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Camera } from "lucide-react";
-import fs from "fs";
-import path from "path";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { InteractiveBentoCard } from "@/components/InteractiveBentoCard";
+import { getProfile, type ProfileRecord } from "@/lib/tina";
 
-function getProfile() {
-  const profilePath = path.join(process.cwd(), "content", "profile", "main.json");
-  if (fs.existsSync(profilePath)) {
-    try {
-      return JSON.parse(fs.readFileSync(profilePath, "utf-8"));
-    } catch (e) {}
-  }
-  return {
-    name: "Syed Muhammad Saleh",
-    title: "Software Engineer & Product Architect",
-    shortBio: "Full-stack engineer crafting high-performance distributed architectures and tactile human interfaces.",
-  };
-}
+// Refresh content from Tina Cloud at most every 60 seconds (ISR).
+export const revalidate = 60;
 
-export default function Home() {
-  const profile = getProfile();
+const FALLBACK_PROFILE: ProfileRecord = {
+  name: "Syed Muhammad Saleh",
+  title: "Software Engineer & Product Architect",
+  shortBio: "Full-stack engineer crafting high-performance distributed architectures and tactile human interfaces.",
+  resumeLink: null,
+  aboutParagraphs: [],
+  certifications: [],
+  aiBuddyPrompt: null,
+};
+
+export default async function Home() {
+  const profile = (await getProfile()) ?? FALLBACK_PROFILE;
+  const firstName = profile.name.trim().split(/\s+/).pop() || "Saleh";
 
   return (
     <main className="min-h-screen lg:h-screen lg:max-h-screen w-full bg-[var(--bg-primary)] text-[var(--text-primary)] p-4 sm:p-6 lg:p-7 flex flex-col justify-between overflow-x-hidden selection:bg-neutral-800 selection:text-white transition-colors duration-300 relative">
@@ -57,10 +55,11 @@ export default function Home() {
           {/* Card Middle Typography (Clean, uncrowded, left-aligned) */}
           <div className="my-auto relative z-20 space-y-2.5 max-w-sm sm:max-w-md lg:max-w-[55%]">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[var(--text-primary)]">
-              About <span className="font-serif italic font-normal text-[var(--text-primary)]">Saleh</span>
+              About <span className="font-serif italic font-normal text-[var(--text-primary)]">{firstName}</span>
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed font-sans">
-              Software engineer &amp; product architect building distributed cloud systems and fluid interfaces.
+              {profile.shortBio ||
+                "Software engineer & product architect building distributed cloud systems and fluid interfaces."}
             </p>
           </div>
 
@@ -205,7 +204,7 @@ export default function Home() {
         <div className="flex items-center gap-3">
           <span>© {new Date().getFullYear()} {profile.name}</span>
           <span>•</span>
-          <a href="/admin" className="hover:text-[var(--text-primary)] transition-colors">
+          <a href="/admin/index.html" className="hover:text-[var(--text-primary)] transition-colors">
             TinaCMS Admin ↗
           </a>
         </div>

@@ -159,3 +159,165 @@ html.light .glass-bento-card {
 html.light .glass-bento-card:hover {
   box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.1);
 }
+
+/* TinaCMS rich-text content */
+.tina-content {
+  color: var(--text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+@media (min-width: 640px) {
+  .tina-content {
+    font-size: 1.125rem;
+  }
+}
+
+.tina-content.tina-compact {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 640px) {
+  .tina-content.tina-compact {
+    font-size: 1rem;
+  }
+}
+
+.tina-content > *:first-child {
+  margin-top: 0;
+}
+
+.tina-content > * + * {
+  margin-top: 1.15rem;
+}
+
+.tina-content h1,
+.tina-content h2,
+.tina-content h3,
+.tina-content h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.tina-content h1 {
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  margin-top: 1.75rem;
+}
+
+.tina-content h2 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tina-content h3 {
+  font-size: 1.1875rem;
+  margin-top: 1.75rem;
+}
+
+.tina-content h4 {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  margin-top: 1.4rem;
+}
+
+.tina-content p {
+  margin: 0;
+}
+
+.tina-content ul,
+.tina-content ol {
+  padding-left: 1.4rem;
+}
+
+.tina-content ul {
+  list-style: disc;
+}
+
+.tina-content ol {
+  list-style: decimal;
+}
+
+.tina-content li {
+  margin-top: 0.5rem;
+  line-height: 1.7;
+}
+
+.tina-content li > p {
+  display: inline;
+}
+
+.tina-content strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.tina-content em {
+  font-style: italic;
+}
+
+.tina-content a {
+  color: #818cf8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tina-content blockquote {
+  border-left: 2px solid var(--border-hover);
+  padding-left: 1rem;
+  font-style: italic;
+}
+
+.tina-content code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875em;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.35rem;
+  color: var(--text-primary);
+}
+
+.tina-content pre {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+}
+
+.tina-content pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.tina-content hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 2rem 0;
+}
+
+.tina-content img {
+  border-radius: 1rem;
+  border: 1px solid var(--border-subtle);
+  max-width: 100%;
+  height: auto;
+}
+
+.tina-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tina-content th,
+.tina-content td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}

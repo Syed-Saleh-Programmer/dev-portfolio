@@ -6,8 +6,8 @@ import { InteractiveCard } from "./InteractiveCard";
 
 interface Photo {
   image: string;
-  caption?: string;
-  rotation?: string;
+  caption?: string | null;
+  rotation?: string | null;
 }
 
 export function PhotoAlbumModal({ photos }: { photos: Photo[] }) {

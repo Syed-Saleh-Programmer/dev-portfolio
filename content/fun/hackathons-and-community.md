@@ -1,7 +1,7 @@
 ---
 title: Midnight Builds & 48-Hour Hackathons
 category: Extracurriculars & Community
-date: 2024
+date: "2024"
 location: Campus & Dev Hackathons
 tagline: Redbull cans, cold pizza, and shipping functional MVPs by sunrise.
 photos:

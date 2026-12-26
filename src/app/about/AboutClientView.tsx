@@ -1,39 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Award, Briefcase, Calendar, MapPin, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { InteractiveCard } from "@/components/InteractiveCard";
-
-export interface Certification {
-  name: string;
-  issuer: string;
-  date?: string;
-  image?: string;
-  credentialUrl?: string;
-  skills?: string[];
-}
-
-export interface ProfileData {
-  name: string;
-  title: string;
-  aboutParagraphs?: string[];
-  certifications?: Certification[];
-}
-
-export interface ExperienceItem {
-  slug: string;
-  role: string;
-  company: string;
-  duration: string;
-  location?: string;
-  description: string;
-}
+import { TinaRichText } from "@/components/TinaRichText";
+import type { ExperienceRecord, ProfileRecord } from "@/lib/tina";
 
 interface AboutClientViewProps {
-  profile: ProfileData;
-  experiences: ExperienceItem[];
+  profile: ProfileRecord;
+  experiences: ExperienceRecord[];
 }
 
 export function AboutClientView({ profile, experiences }: AboutClientViewProps) {
@@ -53,7 +31,20 @@ export function AboutClientView({ profile, experiences }: AboutClientViewProps) 
           <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform duration-200" />
           <span>Back to Workspace</span>
         </Link>
-        <ThemeToggle />
+        <div className="flex items-center gap-3">
+          {profile.resumeLink && profile.resumeLink !== "#" && (
+            <a
+              href={profile.resumeLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors px-3 py-1.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--border-hover)]"
+            >
+              <span>Résumé / CV</span>
+              <ExternalLink size={12} />
+            </a>
+          )}
+          <ThemeToggle />
+        </div>
       </motion.div>
 
       {/* Hero Header */}
@@ -70,7 +61,7 @@ export function AboutClientView({ profile, experiences }: AboutClientViewProps) 
           The Story &amp; <span className="font-serif italic text-blue-400">Craft</span>
         </h1>
         <p className="text-lg text-[var(--text-secondary)] font-medium max-w-2xl leading-relaxed">
-          {profile.title} • Engineering Leadership &amp; Scalable Systems
+          {profile.title ? `${profile.title} • ` : ""}Engineering Leadership &amp; Scalable Systems
         </p>
       </motion.header>
 
@@ -152,7 +143,7 @@ export function AboutClientView({ profile, experiences }: AboutClientViewProps) 
                 </div>
 
                 <div className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed pt-3 border-t border-[var(--border-subtle)]">
-                  {exp.description}
+                  <TinaRichText content={exp.description} compact />
                 </div>
               </InteractiveCard>
             </motion.div>
@@ -198,9 +189,12 @@ export function AboutClientView({ profile, experiences }: AboutClientViewProps) 
                   {/* Minimal Certificate Image Badge */}
                   <div className="w-12 h-12 rounded-xl bg-[var(--bg-subtle)]/70 border border-[var(--border-subtle)] p-2 flex items-center justify-center mb-4 overflow-hidden group-hover:scale-105 transition-transform">
                     {cert.image ? (
-                      <img
+                      <Image
                         src={cert.image}
                         alt={cert.name}
+                        width={48}
+                        height={48}
+                        unoptimized
                         className="w-full h-full object-contain"
                       />
                     ) : (
@@ -209,7 +203,8 @@ export function AboutClientView({ profile, experiences }: AboutClientViewProps) 
                   </div>
 
                   <div className="text-xs font-mono text-[var(--text-muted)] mb-1">
-                    {cert.issuer} • {cert.date}
+                    {cert.issuer}
+                    {cert.date ? ` • ${cert.date}` : ""}
                   </div>
                   <h3 className="text-base font-semibold text-[var(--text-primary)] leading-snug mb-3">
                     {cert.name}
