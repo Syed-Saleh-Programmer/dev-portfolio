@@ -1,5 +1,19 @@
 // tina/config.ts
+import fs from "node:fs";
+import path from "node:path";
 import { defineConfig } from "tinacms";
+var envLocalPath = path.resolve(process.cwd(), ".env.local");
+if (fs.existsSync(envLocalPath)) {
+  for (const line of fs.readFileSync(envLocalPath, "utf-8").split(/\r?\n/)) {
+    const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/);
+    if (!match) continue;
+    const key = match[1];
+    const value = match[2].trim().replace(/^["']|["']$/g, "");
+    if (process.env[key] === void 0 && value !== "") {
+      process.env[key] = value;
+    }
+  }
+}
 var branch = process.env.GITHUB_BRANCH || process.env.VERCEL_GIT_COMMIT_REF || process.env.HEAD || "main";
 var config_default = defineConfig({
   branch,
