@@ -1,0 +1,20 @@
+---
+title: Lafz AI
+summary: An open-source desktop app for offline voice transcription. Lafz AI uses a local Whisper model and a floating bar to turn speech into text and insert it into the active app.
+githubLink: 'https://github.com/Syed-Saleh-Programmer/lafz-ai'
+role: Creator and developer
+techStack:
+  - Electron
+  - TypeScript
+  - whisper.cpp
+---
+
+## Overview
+
+Lafz AI is an Electron and TypeScript desktop application for offline voice transcription. A floating transcription bar and global shortcuts make it accessible while working in other applications.
+
+## How it works
+
+The transcription service runs whisper-stream.exe and parses its output. Lafz AI can then auto-type the transcribed text into the focused application.
+
+The Electron main process manages the app lifecycle, tray, shortcuts and IPC. A preload bridge exposes APIs to the renderer, and a typing service inserts finalized text using the clipboard.
