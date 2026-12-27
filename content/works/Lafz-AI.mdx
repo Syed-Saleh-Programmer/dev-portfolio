@@ -7,6 +7,11 @@ techStack:
   - Electron
   - TypeScript
   - whisper.cpp
+gallery:
+  - image: /uploads/uploads/Lafz-AI-system-architecture.png
+    caption: 'High-level system architecture: transcription, UI and text insertion flow'
+  - image: /uploads/uploads/Lafz-AI-process-boundaries.png
+    caption: 'Electron process boundaries: main process, preload bridge and renderer'
 ---
 
 ## Overview
@@ -18,3 +23,9 @@ Lafz AI is an Electron and TypeScript desktop application for offline voice tran
 The transcription service runs whisper-stream.exe and parses its output. Lafz AI can then auto-type the transcribed text into the focused application.
 
 The Electron main process manages the app lifecycle, tray, shortcuts and IPC. A preload bridge exposes APIs to the renderer, and a typing service inserts finalized text using the clipboard.
+
+## Interaction and privacy
+
+A frameless, always-on-top bar shows a live transcription preview, with a tray icon and global shortcuts (Alt+S, Alt+L and Alt+H) for controlling the experience while working in other apps.
+
+Final text is deduplicated and passed through a debounce and typing queue. Inference runs locally, and renderer isolation limits the UI's access to main-process capabilities.
