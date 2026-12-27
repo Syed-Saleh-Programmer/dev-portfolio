@@ -1,6 +1,6 @@
 ---
 role: Full-Stack Consultant / CTO
-company: Innovator Huzsam
+company: Curiositora
 duration: 2025 - Present · Part-Time
 location: ''
 ---
