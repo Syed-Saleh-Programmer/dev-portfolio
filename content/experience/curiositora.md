@@ -1,5 +1,5 @@
 ---
-role: Full-Stack Engineer / Technology Consultant / Tech Lead
+role: Technology Consultant / CTO
 company: Innovator Huzsam
 duration: 2025 - Present · Part-Time
 location: ''
