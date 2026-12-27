@@ -1,8 +1,11 @@
 ---
-role: Founder & Full-Stack Engineer
-company: Curiositora
-duration: 2023 - 2024
-location: Remote
+role: Full-Stack Engineer / Technology Consultant / Tech Lead
+company: Innovator Huzsam
+duration: 2025 - Present · Part-Time
+location: ''
 ---
 
-Engineered an interactive adaptive learning platform built on Next.js 15, TypeScript, and Supabase. Orchestrated sub-200ms LLM streaming endpoints with Groq hardware acceleration, implemented student knowledge graph algorithms, and grew the initial product MVP to active student beta users.
+* Contribute to the development of EdTech products, combining full-stack engineering with technical consultation and development leadership.
+* Helped build a learning management and operations system to support educational delivery and internal operational workflows.
+* Lead development of Curiositora, a live structured learning platform, helping shape implementation decisions and ongoing product development.
+* Collaborate on technical planning, implementation, and product delivery across the startup's software initiatives.
