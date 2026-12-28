@@ -258,6 +258,13 @@ type Profile implements Node & Document {
   name: String!
   title: String
   shortBio: String
+  homeAboutHighlights: [String]
+  homeWorksDescription: String
+  homeWorksFeatured: [String]
+  homeHobbiesDescription: String
+  homeHobbiesFooter: String
+  homeAiDescription: String
+  homeAiFooter: String
   aboutParagraphs: [String]
   resumeLink: String
   certifications: [ProfileCertifications]
@@ -280,6 +287,13 @@ input ProfileFilter {
   name: StringFilter
   title: StringFilter
   shortBio: StringFilter
+  homeAboutHighlights: StringFilter
+  homeWorksDescription: StringFilter
+  homeWorksFeatured: StringFilter
+  homeHobbiesDescription: StringFilter
+  homeHobbiesFooter: StringFilter
+  homeAiDescription: StringFilter
+  homeAiFooter: StringFilter
   aboutParagraphs: StringFilter
   resumeLink: StringFilter
   certifications: ProfileCertificationsFilter
@@ -383,6 +397,13 @@ input ProfileMutation {
   name: String
   title: String
   shortBio: String
+  homeAboutHighlights: [String]
+  homeWorksDescription: String
+  homeWorksFeatured: [String]
+  homeHobbiesDescription: String
+  homeHobbiesFooter: String
+  homeAiDescription: String
+  homeAiFooter: String
   aboutParagraphs: [String]
   resumeLink: String
   certifications: [ProfileCertificationsMutation]

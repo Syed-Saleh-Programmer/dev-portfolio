@@ -57,6 +57,13 @@ export const ProfilePartsFragmentDoc = gql`
   name
   title
   shortBio
+  homeAboutHighlights
+  homeWorksDescription
+  homeWorksFeatured
+  homeHobbiesDescription
+  homeHobbiesFooter
+  homeAiDescription
+  homeAiFooter
   aboutParagraphs
   resumeLink
   certifications {
@@ -347,7 +354,7 @@ const generateRequester = (client) => {
 export const ExperimentalGetTinaClient = () => getSdk(
   generateRequester(
     createClient({
-      url: "https://content.tinajs.io/3.0/content/aec42b92-5ef2-4746-8bd4-e5c956165e48/github/main",
+      url: "http://localhost:4001/graphql",
       queries
     })
   )
