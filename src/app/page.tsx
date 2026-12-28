@@ -117,7 +117,7 @@ export default async function Home() {
             </div>
           </div>
 
-          <HomeProjectPreview projects={works.map(({ title, summary, slug }) => ({ title, summary, slug }))} description={profile.homeWorksDescription || "Selected projects and case studies."} />
+          <HomeProjectPreview projects={works.map(({ title, summary, slug }) => ({ title, summary, slug }))} />
         </InteractiveBentoCard>
 
         {/* CARD 3: FUN AND HOBBIES */}

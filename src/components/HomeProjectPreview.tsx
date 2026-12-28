@@ -13,7 +13,7 @@ function trimWords(text: string, limit = 18) {
   return words.length > limit ? `${words.slice(0, limit).join(" ")}…` : text;
 }
 
-export function HomeProjectPreview({ projects, description }: { projects: ProjectPreview[]; description: string }) {
+export function HomeProjectPreview({ projects }: { projects: ProjectPreview[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -37,15 +37,12 @@ export function HomeProjectPreview({ projects, description }: { projects: Projec
     if (end !== undefined && Math.abs(end - touchStart) > 45) setIndex((current) => (current + (end < touchStart ? 1 : -1) + projects.length) % projects.length);
     setTouchStart(null);
   }}>
-    {hovered ? <>
-      <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text-primary)]">Selected <span className="font-serif italic">Works</span></h2>
-      <p className="text-sm text-[var(--text-secondary)] leading-relaxed font-sans">{description}</p>
-      <Link href="/works" onClick={(event) => event.stopPropagation()} className="inline-flex items-center gap-1.5 pt-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]">View all projects <ArrowUpRight size={13} /></Link>
-    </> : <>
     <div className="flex items-center justify-between gap-3">
-      <span className="text-xs font-mono text-[var(--text-muted)]">PROJECT {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
-      {projects.length > 1 && <div className="flex gap-1"><button type="button" onClick={(event) => move(event, -1)} aria-label="Previous project" className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><ChevronRight size={14} className="rotate-180" /></button><button type="button" onClick={(event) => move(event)} aria-label="Next project" className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><ChevronRight size={14} /></button></div>}
+      <span className="text-xs font-mono text-[var(--text-muted)]">{hovered ? "PROJECT PREVIEW" : `PROJECT ${String(index + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`}</span>
+      <Link href="/works" onClick={(event) => event.stopPropagation()} className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]">View all <ArrowUpRight size={13} /></Link>
     </div>
+    <>
+    {projects.length > 1 && <div className="flex justify-end gap-1"><button type="button" onClick={(event) => move(event, -1)} aria-label="Previous project" className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><ChevronRight size={14} className="rotate-180" /></button><button type="button" onClick={(event) => move(event)} aria-label="Next project" className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><ChevronRight size={14} /></button></div>}
     <div className="relative min-h-[112px] overflow-hidden">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={index} initial={{ opacity: 0, x: 34 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -26 }} transition={{ duration: 0.28, ease: "easeOut" }} className="space-y-2.5">
@@ -58,6 +55,6 @@ export function HomeProjectPreview({ projects, description }: { projects: Projec
     <div className="flex gap-1.5 pt-1" aria-label="Choose a project">
       {projects.map((item, dotIndex) => <button key={`${item.title}-${dotIndex}`} type="button" aria-label={`Show ${item.title}`} aria-current={dotIndex === index ? "true" : undefined} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setIndex(dotIndex); }} className={`h-1.5 rounded-full transition-all ${dotIndex === index ? "w-5 bg-[var(--text-primary)]" : "w-1.5 bg-[var(--text-muted)]/50 hover:bg-[var(--text-muted)]"}`} />)}
     </div>
-    </>}
+    </>
   </div>;
 }
