@@ -3,6 +3,7 @@ import { ArrowUpRight, Camera } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { InteractiveBentoCard } from "@/components/InteractiveBentoCard";
+import { HomeProjectPreview } from "@/components/HomeProjectPreview";
 import { getProfile, getWorks, type ProfileRecord } from "@/lib/tina";
 
 // Refresh content from Tina Cloud at most every 60 seconds (ISR).
@@ -116,20 +117,7 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* Card Middle Typography */}
-          <div className="my-auto z-10 space-y-2.5">
-            <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text-primary)]">
-              Selected <span className="font-serif italic text-[var(--text-primary)]">Works</span>
-            </h2>
-            <p className="text-sm text-[var(--text-secondary)] leading-relaxed font-sans">
-              {profile.homeWorksDescription || "Selected projects and case studies."}
-            </p>
-          </div>
-
-          {/* Clean Bottom Preview */}
-          <div className="flex items-center gap-2.5 pt-3 border-t border-[var(--border-subtle)]/80 z-10 text-xs font-mono text-[var(--text-muted)]">
-            {(profile.homeWorksFeatured?.length ? profile.homeWorksFeatured : works.slice(0, 3).map((work) => work.title)).map((name, index) => <span key={name} className="contents">{index > 0 && <span>•</span>}<span className="text-[var(--text-primary)] font-medium font-sans">{name}</span></span>)}
-          </div>
+          <HomeProjectPreview projects={works.map(({ title, summary, slug }) => ({ title, summary, slug }))} description={profile.homeWorksDescription || "Selected projects and case studies."} />
         </InteractiveBentoCard>
 
         {/* CARD 3: FUN AND HOBBIES */}
