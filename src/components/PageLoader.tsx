@@ -81,7 +81,7 @@ export function PageLoader() {
           {/* Bottom Counter & Year */}
           <div className="flex items-end justify-between font-mono">
             <div className="text-xs text-neutral-500">
-              <span>Next.js 15 • TinaCMS • High-Performance Web</span>
+              <span>Portfolio • Engineering • Product</span>
             </div>
             <div className="text-5xl sm:text-7xl font-light tracking-tighter text-white tabular-nums">
               {progress.toString().padStart(3, "0")}%

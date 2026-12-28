@@ -3,7 +3,7 @@ import { ArrowUpRight, Camera } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { InteractiveBentoCard } from "@/components/InteractiveBentoCard";
-import { getProfile, type ProfileRecord } from "@/lib/tina";
+import { getProfile, getWorks, type ProfileRecord } from "@/lib/tina";
 
 // Refresh content from Tina Cloud at most every 60 seconds (ISR).
 export const revalidate = 60;
@@ -16,10 +16,18 @@ const FALLBACK_PROFILE: ProfileRecord = {
   aboutParagraphs: [],
   certifications: [],
   aiBuddyPrompt: null,
+  homeAboutHighlights: [],
+  homeWorksDescription: null,
+  homeWorksFeatured: [],
+  homeHobbiesDescription: null,
+  homeHobbiesFooter: null,
+  homeAiDescription: null,
+  homeAiFooter: null,
 };
 
 export default async function Home() {
   const profile = (await getProfile()) ?? FALLBACK_PROFILE;
+  const works = await getWorks();
   const firstName = profile.name.trim().split(/\s+/).pop() || "Saleh";
 
   return (
@@ -65,9 +73,7 @@ export default async function Home() {
 
           {/* Card Bottom Highlights (Clean single-line tags) */}
           <div className="flex items-center gap-3 pt-3 border-t border-[var(--border-subtle)]/80 relative z-20 text-xs font-mono text-[var(--text-muted)]">
-            <span>CTO • Lead Architect</span>
-            <span>•</span>
-            <span>AWS &amp; Meta Certified</span>
+            {(profile.homeAboutHighlights ?? []).map((highlight, index) => <span key={highlight}>{index > 0 && "• "}{highlight}</span>)}
           </div>
 
           {/* 3D Pop-Out Portrait of Syed Muhammad Saleh — Subtle, Tasteful Height */}
@@ -113,17 +119,13 @@ export default async function Home() {
               Selected <span className="font-serif italic text-[var(--text-primary)]">Works</span>
             </h2>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed font-sans">
-              Case studies spanning autonomous EdTech platforms, voice capture engines, and event-driven backends.
+              {profile.homeWorksDescription || "Selected projects and case studies."}
             </p>
           </div>
 
           {/* Clean Bottom Preview */}
           <div className="flex items-center gap-2.5 pt-3 border-t border-[var(--border-subtle)]/80 z-10 text-xs font-mono text-[var(--text-muted)]">
-            <span className="text-[var(--text-primary)] font-medium font-sans">Curiositora</span>
-            <span>•</span>
-            <span className="text-[var(--text-primary)] font-medium font-sans">FlowState AI</span>
-            <span>•</span>
-            <span className="text-[var(--text-primary)] font-medium font-sans">Nexus Core</span>
+            {(profile.homeWorksFeatured?.length ? profile.homeWorksFeatured : works.slice(0, 3).map((work) => work.title)).map((name, index) => <span key={name} className="contents">{index > 0 && <span>•</span>}<span className="text-[var(--text-primary)] font-medium font-sans">{name}</span></span>)}
           </div>
         </InteractiveBentoCard>
 
@@ -151,14 +153,14 @@ export default async function Home() {
               Fun &amp; <span className="font-serif italic text-[var(--text-primary)]">Hobbies</span>
             </h2>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed font-sans">
-              Analog 35mm photography, custom split mechanical keyboards, and 48-hour hackathon sprints.
+              {profile.homeHobbiesDescription || "A few things I enjoy outside of work."}
             </p>
           </div>
 
           {/* Clean Bottom Meta */}
           <div className="flex items-center gap-2 pt-3 border-t border-[var(--border-subtle)]/80 z-10 text-xs font-mono text-[var(--text-muted)]">
             <Camera size={13} />
-            <span>Editorial photo album &amp; extracurriculars</span>
+            <span>{profile.homeHobbiesFooter || "Personal interests and projects"}</span>
           </div>
         </InteractiveBentoCard>
 
@@ -186,14 +188,14 @@ export default async function Home() {
               Ask <span className="font-serif italic font-normal text-[var(--text-primary)]">AI</span>
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed font-sans">
-              Interactive portfolio assistant with direct context on my system architecture, certifications, and codebases.
+              {profile.homeAiDescription || "Ask about my experience, projects, and technical work."}
             </p>
           </div>
 
           {/* Clean Bottom Meta */}
           <div className="flex items-center gap-2 pt-3 border-t border-[var(--border-subtle)]/80 z-10 text-xs font-mono text-[var(--text-muted)]">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Direct dialogue regarding my engineering experience</span>
+            <span>{profile.homeAiFooter || "Portfolio assistant"}</span>
           </div>
         </InteractiveBentoCard>
 
@@ -203,10 +205,6 @@ export default async function Home() {
       <footer className="w-full pt-3 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)] font-mono z-10">
         <div className="flex items-center gap-3">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>•</span>
-          <a href="/admin/index.html" className="hover:text-[var(--text-primary)] transition-colors">
-            TinaCMS Admin ↗
-          </a>
         </div>
         <div className="flex items-center gap-5">
           <a href="https://github.com/saleh-dev" target="_blank" rel="noreferrer" className="hover:text-[var(--text-primary)] transition-colors">

@@ -146,7 +146,6 @@ export function FunClientView({ hobbies }: FunClientViewProps) {
           <span className="group-hover:-translate-x-1 transition-transform inline-block">←</span>
           <span>Back to Workspace</span>
         </Link>
-        <span>Content managed via TinaCMS</span>
       </motion.footer>
     </main>
   );

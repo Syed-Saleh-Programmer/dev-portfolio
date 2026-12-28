@@ -236,6 +236,13 @@ export default defineConfig({
               component: "textarea",
             },
           },
+          { type: "string", name: "homeAboutHighlights", label: "Homepage About Highlights", list: true },
+          { type: "string", name: "homeWorksDescription", label: "Homepage Works Description", ui: { component: "textarea" } },
+          { type: "string", name: "homeWorksFeatured", label: "Homepage Featured Projects", list: true },
+          { type: "string", name: "homeHobbiesDescription", label: "Homepage Hobbies Description", ui: { component: "textarea" } },
+          { type: "string", name: "homeHobbiesFooter", label: "Homepage Hobbies Footer" },
+          { type: "string", name: "homeAiDescription", label: "Homepage AI Description", ui: { component: "textarea" } },
+          { type: "string", name: "homeAiFooter", label: "Homepage AI Footer" },
           {
             type: "string",
             name: "aboutParagraphs",

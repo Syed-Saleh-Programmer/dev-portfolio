@@ -46,6 +46,13 @@ fragment ProfileParts on Profile {
   name
   title
   shortBio
+  homeAboutHighlights
+  homeWorksDescription
+  homeWorksFeatured
+  homeHobbiesDescription
+  homeHobbiesFooter
+  homeAiDescription
+  homeAiFooter
   aboutParagraphs
   resumeLink
   certifications {

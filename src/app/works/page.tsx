@@ -153,7 +153,6 @@ export default async function WorksPage() {
         <Link href="/" className="hover:text-[var(--text-primary)] transition-colors">
           ← Back to Workspace
         </Link>
-        <span>Content managed via TinaCMS</span>
       </footer>
     </main>
   );

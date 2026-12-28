@@ -73,6 +73,13 @@ export interface ProfileRecord {
   aboutParagraphs: string[];
   certifications: CertificationRecord[];
   aiBuddyPrompt: string | null;
+  homeAboutHighlights: string[];
+  homeWorksDescription: string | null;
+  homeWorksFeatured: string[];
+  homeHobbiesDescription: string | null;
+  homeHobbiesFooter: string | null;
+  homeAiDescription: string | null;
+  homeAiFooter: string | null;
 }
 
 type WorkNode = NonNullable<
@@ -142,6 +149,7 @@ function mapHobby(node: HobbyNode): HobbyRecord {
 }
 
 function mapProfile(node: ProfileNode): ProfileRecord {
+  const home = node as ProfileNode & Partial<ProfileRecord>;
   return {
     name: node.name,
     title: node.title,
@@ -161,6 +169,13 @@ function mapProfile(node: ProfileNode): ProfileRecord {
         skills: (cert.skills ?? []).filter((skill): skill is string => Boolean(skill)),
       })),
     aiBuddyPrompt: node.aiBuddyPrompt,
+    homeAboutHighlights: home.homeAboutHighlights ?? [],
+    homeWorksDescription: home.homeWorksDescription ?? null,
+    homeWorksFeatured: home.homeWorksFeatured ?? [],
+    homeHobbiesDescription: home.homeHobbiesDescription ?? null,
+    homeHobbiesFooter: home.homeHobbiesFooter ?? null,
+    homeAiDescription: home.homeAiDescription ?? null,
+    homeAiFooter: home.homeAiFooter ?? null,
   };
 }
 
