@@ -4,13 +4,13 @@
   --bg-primary: #060608;
   --bg-card: #0c0c11;
   --bg-card-hover: #12121a;
-  --bg-card-glass: rgba(20, 25, 38, 0.48);
-  --bg-card-glass-hover: rgba(31, 40, 58, 0.62);
+  --bg-card-glass: rgba(20, 25, 38, 0.34);
+  --bg-card-glass-hover: rgba(29, 37, 54, 0.48);
   --bg-subtle: #161622;
   --border-subtle: #1e1e2b;
   --border-hover: #333346;
-  --border-glass: rgba(226, 239, 255, 0.15);
-  --border-glass-hover: rgba(226, 239, 255, 0.3);
+  --border-glass: rgba(226, 239, 255, 0.19);
+  --border-glass-hover: rgba(236, 246, 255, 0.34);
   --text-primary: #f4f4f6;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
@@ -23,8 +23,8 @@ html.light {
   --bg-primary: #f8f9fa;
   --bg-card: #ffffff;
   --bg-card-hover: #f3f4f6;
-  --bg-card-glass: rgba(250, 252, 255, 0.58);
-  --bg-card-glass-hover: rgba(255, 255, 255, 0.76);
+  --bg-card-glass: rgba(245, 249, 255, 0.48);
+  --bg-card-glass-hover: rgba(250, 252, 255, 0.66);
   --bg-subtle: #eef0f3;
   --border-subtle: #e2e4e9;
   --border-hover: #cbd0d8;
@@ -138,24 +138,20 @@ body {
 
 /* Glassy Bento Card effect */
 .glass-bento-card {
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.075), transparent 36%),
-    linear-gradient(320deg, rgba(154, 183, 255, 0.045), transparent 48%),
-    var(--bg-card-glass);
-  backdrop-filter: blur(28px) saturate(155%);
-  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,0) 34%), var(--bg-card-glass);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--border-glass);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.025), 0 18px 48px -20px rgba(0, 0, 0, 0.72);
-  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), inset 0 0 0 1px rgba(255,255,255,.035), 0 18px 50px -24px rgba(0,0,0,.65);
+  transition: background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease, transform 260ms ease;
 }
 
 .glass-bento-card:hover {
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.12), transparent 42%),
-    linear-gradient(320deg, rgba(154, 183, 255, 0.07), transparent 48%),
-    var(--bg-card-glass-hover);
+  background: linear-gradient(150deg, rgba(255,255,255,.12), rgba(255,255,255,0) 38%), var(--bg-card-glass-hover);
   border-color: var(--border-glass-hover);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 24px 56px -22px rgba(0, 0, 0, 0.78), 0 0 36px -24px rgba(160, 203, 255, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.05), 0 22px 54px -24px rgba(0,0,0,.72), 0 0 28px -22px rgba(160,203,255,.48);
   transform: translateY(-2px);
 }
 

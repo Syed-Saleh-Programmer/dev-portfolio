@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { MouseEvent } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
@@ -25,6 +25,8 @@ export function HomeProjectPreview({ projects }: { projects: ProjectPreview[] })
   }, [paused, projects.length]);
   if (projects.length === 0) return <div className="my-auto z-10 space-y-2.5"><h2 className="text-3xl sm:text-4xl font-normal tracking-tight">Selected <span className="font-serif italic">Works</span></h2><p className="text-sm text-[var(--text-secondary)]">Explore selected projects and case studies.</p></div>;
   const project = projects[index];
+  const tints = ["#76baff", "#c19aff", "#79d8c6", "#ffb17c", "#f28ead"];
+  const tint = tints[index % tints.length];
   const move = (event: MouseEvent<HTMLButtonElement>, direction = 1) => {
     event.preventDefault();
     event.stopPropagation();
@@ -43,9 +45,10 @@ export function HomeProjectPreview({ projects }: { projects: ProjectPreview[] })
     </div>
     <>
     {projects.length > 1 && <div className="flex justify-end gap-1"><button type="button" onClick={(event) => move(event, -1)} aria-label="Previous project" className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><ChevronRight size={14} className="rotate-180" /></button><button type="button" onClick={(event) => move(event)} aria-label="Next project" className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><ChevronRight size={14} /></button></div>}
-    <div className="relative min-h-[112px] overflow-hidden">
+    <div className="relative min-h-[124px] overflow-hidden rounded-2xl border border-white/10 bg-[color-mix(in_srgb,var(--project-tint)_9%,transparent)] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]" style={{ "--project-tint": tint } as CSSProperties}>
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={index} initial={{ opacity: 0, x: 34 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -26 }} transition={{ duration: 0.28, ease: "easeOut" }} className="space-y-2.5">
+        <motion.div key={index} initial={{ opacity: 0, x: 42, rotateY: 24, scale: 0.97 }} animate={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }} exit={{ opacity: 0, x: -32, rotateY: -18, scale: 0.97 }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }} style={{ transformPerspective: 850, transformOrigin: "center center" }} className="space-y-2.5">
+          <span className="block h-1 w-10 rounded-full" style={{ backgroundColor: tint, boxShadow: `0 0 18px ${tint}66` }} />
           <h2 className="line-clamp-2 text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text-primary)]">{project.title}</h2>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed font-sans">{trimWords(project.summary)}</p>
         </motion.div>

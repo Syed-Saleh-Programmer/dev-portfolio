@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Camera } from "lucide-react";
+import { ArrowUpRight, Camera, CodeXml, ContactRound, Mail } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { InteractiveBentoCard } from "@/components/InteractiveBentoCard";
@@ -41,9 +41,9 @@ export default async function Home() {
 
       <header className="relative z-20 flex justify-end">
         <nav aria-label="Social links" className="flex items-center gap-1 rounded-full border border-[var(--border-glass-hover)] bg-[var(--bg-card-glass)] p-1.5 shadow-lg shadow-black/10 backdrop-blur-xl">
-          {profile.githubUrl && <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="rounded-full px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400">GitHub <span aria-hidden="true">↗</span></a>}
-          {profile.linkedinUrl && <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="rounded-full px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400">LinkedIn <span aria-hidden="true">↗</span></a>}
-          {profile.emailAddress && <a href={`mailto:${profile.emailAddress}`} className="rounded-full px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400">Email <span aria-hidden="true">↗</span></a>}
+          {profile.githubUrl && <a href={profile.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub" className="rounded-full px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"><CodeXml size={15} aria-hidden="true" /></a>}
+          {profile.linkedinUrl && <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="rounded-full px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"><ContactRound size={15} aria-hidden="true" /></a>}
+          {profile.emailAddress && <a href={`mailto:${profile.emailAddress}`} aria-label="Email" className="rounded-full px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"><Mail size={15} aria-hidden="true" /></a>}
           <div className="ml-1 border-l border-[var(--border-subtle)] pl-1"><ThemeToggle /></div>
         </nav>
       </header>
