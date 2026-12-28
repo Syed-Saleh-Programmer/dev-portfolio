@@ -16,6 +16,13 @@ const FALLBACK_PROFILE: ProfileRecord = {
   ],
   certifications: [],
   aiBuddyPrompt: null,
+  homeAboutHighlights: [],
+  homeWorksDescription: null,
+  homeWorksFeatured: [],
+  homeHobbiesDescription: null,
+  homeHobbiesFooter: null,
+  homeAiDescription: null,
+  homeAiFooter: null,
 };
 
 export default async function AboutPage() {
