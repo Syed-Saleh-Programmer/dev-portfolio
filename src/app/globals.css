@@ -4,17 +4,17 @@
   --bg-primary: #060608;
   --bg-card: #0c0c11;
   --bg-card-hover: #12121a;
-  --bg-card-glass: rgba(12, 12, 18, 0.68);
-  --bg-card-glass-hover: rgba(18, 18, 27, 0.78);
+  --bg-card-glass: rgba(20, 25, 38, 0.48);
+  --bg-card-glass-hover: rgba(31, 40, 58, 0.62);
   --bg-subtle: #161622;
   --border-subtle: #1e1e2b;
   --border-hover: #333346;
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-glass-hover: rgba(255, 255, 255, 0.18);
+  --border-glass: rgba(226, 239, 255, 0.15);
+  --border-glass-hover: rgba(226, 239, 255, 0.3);
   --text-primary: #f4f4f6;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
-  --card-spotlight: rgba(255, 255, 255, 0.05);
+  --card-spotlight: rgba(176, 211, 255, 0.13);
   --font-serif: var(--font-newsreader);
   --font-display: var(--font-space);
 }
@@ -23,17 +23,17 @@ html.light {
   --bg-primary: #f8f9fa;
   --bg-card: #ffffff;
   --bg-card-hover: #f3f4f6;
-  --bg-card-glass: rgba(255, 255, 255, 0.74);
-  --bg-card-glass-hover: rgba(255, 255, 255, 0.86);
+  --bg-card-glass: rgba(250, 252, 255, 0.58);
+  --bg-card-glass-hover: rgba(255, 255, 255, 0.76);
   --bg-subtle: #eef0f3;
   --border-subtle: #e2e4e9;
   --border-hover: #cbd0d8;
-  --border-glass: rgba(0, 0, 0, 0.08);
-  --border-glass-hover: rgba(0, 0, 0, 0.18);
+  --border-glass: rgba(255, 255, 255, 0.86);
+  --border-glass-hover: rgba(255, 255, 255, 1);
   --text-primary: #111216;
   --text-secondary: #4b5563;
   --text-muted: #6b7280;
-  --card-spotlight: rgba(0, 0, 0, 0.035);
+  --card-spotlight: rgba(255, 255, 255, 0.48);
 }
 
 @theme inline {
@@ -138,26 +138,38 @@ body {
 
 /* Glassy Bento Card effect */
 .glass-bento-card {
-  background-color: var(--bg-card-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.075), transparent 36%),
+    linear-gradient(320deg, rgba(154, 183, 255, 0.045), transparent 48%),
+    var(--bg-card-glass);
+  backdrop-filter: blur(28px) saturate(155%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
   border: 1px solid var(--border-glass);
-  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.38);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.025), 0 18px 48px -20px rgba(0, 0, 0, 0.72);
+  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
 }
 
 .glass-bento-card:hover {
-  background-color: var(--bg-card-glass-hover);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12), transparent 42%),
+    linear-gradient(320deg, rgba(154, 183, 255, 0.07), transparent 48%),
+    var(--bg-card-glass-hover);
   border-color: var(--border-glass-hover);
-  box-shadow: 0 20px 42px -12px rgba(0, 0, 0, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 24px 56px -22px rgba(0, 0, 0, 0.78), 0 0 36px -24px rgba(160, 203, 255, 0.38);
+  transform: translateY(-2px);
 }
 
 html.light .glass-bento-card {
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 16px 42px -24px rgba(45, 62, 93, 0.27);
 }
 
 html.light .glass-bento-card:hover {
-  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 22px 52px -24px rgba(45, 62, 93, 0.34), 0 0 32px -22px rgba(99, 144, 220, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-bento-card { transition: none; }
+  .glass-bento-card:hover { transform: none; }
 }
 
 /* TinaCMS rich-text content */

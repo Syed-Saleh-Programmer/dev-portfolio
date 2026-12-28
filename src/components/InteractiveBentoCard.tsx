@@ -17,7 +17,6 @@ export function InteractiveBentoCard({
   allowOverflow = false,
 }: InteractiveBentoCardProps) {
   const cardRef = useRef<HTMLAnchorElement | null>(null);
-  const [transform, setTransform] = useState("perspective(1000px) rotateX(0deg) rotateY(0deg)");
   const [spotlight, setSpotlight] = useState({ x: 0, y: 0, opacity: 0 });
 
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLAnchorElement>) => {
@@ -28,21 +27,10 @@ export function InteractiveBentoCard({
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    // Subtle 3D tilt: max 2 degrees
-    const rotateX = ((y - centerY) / centerY) * -1.8;
-    const rotateY = ((x - centerX) / centerX) * 1.8;
-
-    setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.006, 1.006, 1.006)`
-    );
     setSpotlight({ x, y, opacity: 1 });
   }, []);
 
   const handlePointerLeave = useCallback(() => {
-    setTransform("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)");
     setSpotlight((prev) => ({ ...prev, opacity: 0 }));
   }, []);
 
@@ -52,10 +40,6 @@ export function InteractiveBentoCard({
       href={href}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      style={{
-        transform,
-        transition: "transform 0.18s cubic-bezier(0.2, 0, 0.2, 1)",
-      }}
       className={`relative group ${allowOverflow ? "overflow-visible" : "overflow-hidden"} ${className}`}
     >
       {/* Subtle Radial Cursor Spotlight */}

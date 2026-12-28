@@ -39,8 +39,17 @@ export default async function Home() {
       {/* Interactive Particle Constellation & Depth Canvas in Background */}
       <ParticleBackground />
 
+      <header className="relative z-20 flex justify-end">
+        <nav aria-label="Social links" className="flex items-center gap-1 rounded-full border border-[var(--border-glass-hover)] bg-[var(--bg-card-glass)] p-1.5 shadow-lg shadow-black/10 backdrop-blur-xl">
+          {profile.githubUrl && <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="rounded-full px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400">GitHub <span aria-hidden="true">↗</span></a>}
+          {profile.linkedinUrl && <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="rounded-full px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400">LinkedIn <span aria-hidden="true">↗</span></a>}
+          {profile.emailAddress && <a href={`mailto:${profile.emailAddress}`} className="rounded-full px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400">Email <span aria-hidden="true">↗</span></a>}
+          <div className="ml-1 border-l border-[var(--border-subtle)] pl-1"><ThemeToggle /></div>
+        </nav>
+      </header>
+
       {/* Bento Grid — Clean 2x2 layout on desktop, vertical flow on mobile */}
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 gap-4 lg:gap-5 my-auto py-2 pt-8 sm:pt-12 lg:pt-14 z-10">
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 gap-4 lg:gap-5 my-auto py-2 pt-3 sm:pt-5 lg:pt-6 z-10">
         
         {/* CARD 1: ABOUT (Clean, Spacious, Subtle 3D Pop-Out) */}
         <InteractiveBentoCard
@@ -196,18 +205,6 @@ export default async function Home() {
       <footer className="w-full pt-3 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)] font-mono z-10">
         <div className="flex items-center gap-3">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-        </div>
-        <div className="flex items-center gap-5">
-          {profile.githubUrl && <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="hover:text-[var(--text-primary)] transition-colors">
-            GitHub ↗
-          </a>}
-          {profile.linkedinUrl && <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="hover:text-[var(--text-primary)] transition-colors">
-            LinkedIn ↗
-          </a>}
-          {profile.emailAddress && <a href={`mailto:${profile.emailAddress}`} className="hover:text-[var(--text-primary)] transition-colors">
-            Email ↗
-          </a>}
-          <ThemeToggle />
         </div>
       </footer>
     </main>
