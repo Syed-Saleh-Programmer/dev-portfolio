@@ -23,6 +23,9 @@ const FALLBACK_PROFILE: ProfileRecord = {
   homeHobbiesFooter: null,
   homeAiDescription: null,
   homeAiFooter: null,
+  githubUrl: null,
+  linkedinUrl: null,
+  emailAddress: null,
 };
 
 export default async function AboutPage() {

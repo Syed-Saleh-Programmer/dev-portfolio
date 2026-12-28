@@ -80,6 +80,9 @@ export interface ProfileRecord {
   homeHobbiesFooter: string | null;
   homeAiDescription: string | null;
   homeAiFooter: string | null;
+  githubUrl: string | null;
+  linkedinUrl: string | null;
+  emailAddress: string | null;
 }
 
 type WorkNode = NonNullable<
@@ -176,6 +179,9 @@ function mapProfile(node: ProfileNode): ProfileRecord {
     homeHobbiesFooter: home.homeHobbiesFooter ?? null,
     homeAiDescription: home.homeAiDescription ?? null,
     homeAiFooter: home.homeAiFooter ?? null,
+    githubUrl: home.githubUrl ?? null,
+    linkedinUrl: home.linkedinUrl ?? null,
+    emailAddress: home.emailAddress ?? null,
   };
 }
 

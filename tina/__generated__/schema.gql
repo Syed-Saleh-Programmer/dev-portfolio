@@ -265,6 +265,9 @@ type Profile implements Node & Document {
   homeHobbiesFooter: String
   homeAiDescription: String
   homeAiFooter: String
+  githubUrl: String
+  linkedinUrl: String
+  emailAddress: String
   aboutParagraphs: [String]
   resumeLink: String
   certifications: [ProfileCertifications]
@@ -294,6 +297,9 @@ input ProfileFilter {
   homeHobbiesFooter: StringFilter
   homeAiDescription: StringFilter
   homeAiFooter: StringFilter
+  githubUrl: StringFilter
+  linkedinUrl: StringFilter
+  emailAddress: StringFilter
   aboutParagraphs: StringFilter
   resumeLink: StringFilter
   certifications: ProfileCertificationsFilter
@@ -404,6 +410,9 @@ input ProfileMutation {
   homeHobbiesFooter: String
   homeAiDescription: String
   homeAiFooter: String
+  githubUrl: String
+  linkedinUrl: String
+  emailAddress: String
   aboutParagraphs: [String]
   resumeLink: String
   certifications: [ProfileCertificationsMutation]

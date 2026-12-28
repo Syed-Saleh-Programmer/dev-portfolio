@@ -400,6 +400,9 @@ export type Profile = Node & Document & {
   homeHobbiesFooter?: Maybe<Scalars['String']['output']>;
   homeAiDescription?: Maybe<Scalars['String']['output']>;
   homeAiFooter?: Maybe<Scalars['String']['output']>;
+  githubUrl?: Maybe<Scalars['String']['output']>;
+  linkedinUrl?: Maybe<Scalars['String']['output']>;
+  emailAddress?: Maybe<Scalars['String']['output']>;
   aboutParagraphs?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
   resumeLink?: Maybe<Scalars['String']['output']>;
   certifications?: Maybe<Array<Maybe<ProfileCertifications>>>;
@@ -429,6 +432,9 @@ export type ProfileFilter = {
   homeHobbiesFooter?: InputMaybe<StringFilter>;
   homeAiDescription?: InputMaybe<StringFilter>;
   homeAiFooter?: InputMaybe<StringFilter>;
+  githubUrl?: InputMaybe<StringFilter>;
+  linkedinUrl?: InputMaybe<StringFilter>;
+  emailAddress?: InputMaybe<StringFilter>;
   aboutParagraphs?: InputMaybe<StringFilter>;
   resumeLink?: InputMaybe<StringFilter>;
   certifications?: InputMaybe<ProfileCertificationsFilter>;
@@ -623,6 +629,9 @@ export type ProfileMutation = {
   homeHobbiesFooter?: InputMaybe<Scalars['String']['input']>;
   homeAiDescription?: InputMaybe<Scalars['String']['input']>;
   homeAiFooter?: InputMaybe<Scalars['String']['input']>;
+  githubUrl?: InputMaybe<Scalars['String']['input']>;
+  linkedinUrl?: InputMaybe<Scalars['String']['input']>;
+  emailAddress?: InputMaybe<Scalars['String']['input']>;
   aboutParagraphs?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   resumeLink?: InputMaybe<Scalars['String']['input']>;
   certifications?: InputMaybe<Array<InputMaybe<ProfileCertificationsMutation>>>;
@@ -711,6 +720,9 @@ export type ProfileFilter = {
   homeHobbiesFooter?: StringFilter | null | undefined;
   homeAiDescription?: StringFilter | null | undefined;
   homeAiFooter?: StringFilter | null | undefined;
+  githubUrl?: StringFilter | null | undefined;
+  linkedinUrl?: StringFilter | null | undefined;
+  emailAddress?: StringFilter | null | undefined;
   aboutParagraphs?: StringFilter | null | undefined;
   resumeLink?: StringFilter | null | undefined;
   certifications?: ProfileCertificationsFilter | null | undefined;
@@ -723,7 +735,7 @@ export type ExperiencePartsFragment = { __typename: 'Experience', role: string, 
 
 export type HobbyPartsFragment = { __typename: 'Hobby', title: string, category: string, date: string | null, location: string | null, tagline: string | null, body: TinaMarkdownContent | null, photos: Array<{ __typename: 'HobbyPhotos', image: string | null, caption: string | null, rotation: string | null } | null> | null };
 
-export type ProfilePartsFragment = { __typename: 'Profile', name: string, title: string | null, shortBio: string | null, homeAboutHighlights: Array<string | null> | null, homeWorksDescription: string | null, homeWorksFeatured: Array<string | null> | null, homeHobbiesDescription: string | null, homeHobbiesFooter: string | null, homeAiDescription: string | null, homeAiFooter: string | null, aboutParagraphs: Array<string | null> | null, resumeLink: string | null, aiBuddyPrompt: string | null, certifications: Array<{ __typename: 'ProfileCertifications', name: string, issuer: string, date: string | null, image: string | null, credentialUrl: string | null, skills: Array<string | null> | null } | null> | null };
+export type ProfilePartsFragment = { __typename: 'Profile', name: string, title: string | null, shortBio: string | null, homeAboutHighlights: Array<string | null> | null, homeWorksDescription: string | null, homeWorksFeatured: Array<string | null> | null, homeHobbiesDescription: string | null, homeHobbiesFooter: string | null, homeAiDescription: string | null, homeAiFooter: string | null, githubUrl: string | null, linkedinUrl: string | null, emailAddress: string | null, aboutParagraphs: Array<string | null> | null, resumeLink: string | null, aiBuddyPrompt: string | null, certifications: Array<{ __typename: 'ProfileCertifications', name: string, issuer: string, date: string | null, image: string | null, credentialUrl: string | null, skills: Array<string | null> | null } | null> | null };
 
 export type WorkQueryVariables = Exact<{
   relativePath: string;
@@ -787,7 +799,7 @@ export type ProfileQueryVariables = Exact<{
 }>;
 
 
-export type ProfileQuery = { profile: { __typename: 'Profile', id: string, name: string, title: string | null, shortBio: string | null, homeAboutHighlights: Array<string | null> | null, homeWorksDescription: string | null, homeWorksFeatured: Array<string | null> | null, homeHobbiesDescription: string | null, homeHobbiesFooter: string | null, homeAiDescription: string | null, homeAiFooter: string | null, aboutParagraphs: Array<string | null> | null, resumeLink: string | null, aiBuddyPrompt: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, certifications: Array<{ __typename: 'ProfileCertifications', name: string, issuer: string, date: string | null, image: string | null, credentialUrl: string | null, skills: Array<string | null> | null } | null> | null } };
+export type ProfileQuery = { profile: { __typename: 'Profile', id: string, name: string, title: string | null, shortBio: string | null, homeAboutHighlights: Array<string | null> | null, homeWorksDescription: string | null, homeWorksFeatured: Array<string | null> | null, homeHobbiesDescription: string | null, homeHobbiesFooter: string | null, homeAiDescription: string | null, homeAiFooter: string | null, githubUrl: string | null, linkedinUrl: string | null, emailAddress: string | null, aboutParagraphs: Array<string | null> | null, resumeLink: string | null, aiBuddyPrompt: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, certifications: Array<{ __typename: 'ProfileCertifications', name: string, issuer: string, date: string | null, image: string | null, credentialUrl: string | null, skills: Array<string | null> | null } | null> | null } };
 
 export type ProfileConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -799,7 +811,7 @@ export type ProfileConnectionQueryVariables = Exact<{
 }>;
 
 
-export type ProfileConnectionQuery = { profileConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Profile', id: string, name: string, title: string | null, shortBio: string | null, homeAboutHighlights: Array<string | null> | null, homeWorksDescription: string | null, homeWorksFeatured: Array<string | null> | null, homeHobbiesDescription: string | null, homeHobbiesFooter: string | null, homeAiDescription: string | null, homeAiFooter: string | null, aboutParagraphs: Array<string | null> | null, resumeLink: string | null, aiBuddyPrompt: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, certifications: Array<{ __typename: 'ProfileCertifications', name: string, issuer: string, date: string | null, image: string | null, credentialUrl: string | null, skills: Array<string | null> | null } | null> | null } | null } | null> | null } };
+export type ProfileConnectionQuery = { profileConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Profile', id: string, name: string, title: string | null, shortBio: string | null, homeAboutHighlights: Array<string | null> | null, homeWorksDescription: string | null, homeWorksFeatured: Array<string | null> | null, homeHobbiesDescription: string | null, homeHobbiesFooter: string | null, homeAiDescription: string | null, homeAiFooter: string | null, githubUrl: string | null, linkedinUrl: string | null, emailAddress: string | null, aboutParagraphs: Array<string | null> | null, resumeLink: string | null, aiBuddyPrompt: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, certifications: Array<{ __typename: 'ProfileCertifications', name: string, issuer: string, date: string | null, image: string | null, credentialUrl: string | null, skills: Array<string | null> | null } | null> | null } | null } | null> | null } };
 
 export const WorkPartsFragmentDoc = gql`
     fragment WorkParts on Work {
@@ -860,6 +872,9 @@ export const ProfilePartsFragmentDoc = gql`
   homeHobbiesFooter
   homeAiDescription
   homeAiFooter
+  githubUrl
+  linkedinUrl
+  emailAddress
   aboutParagraphs
   resumeLink
   certifications {

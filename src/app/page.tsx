@@ -23,6 +23,9 @@ const FALLBACK_PROFILE: ProfileRecord = {
   homeHobbiesFooter: null,
   homeAiDescription: null,
   homeAiFooter: null,
+  githubUrl: null,
+  linkedinUrl: null,
+  emailAddress: null,
 };
 
 export default async function Home() {
@@ -207,15 +210,15 @@ export default async function Home() {
           <span>© {new Date().getFullYear()} {profile.name}</span>
         </div>
         <div className="flex items-center gap-5">
-          <a href="https://github.com/saleh-dev" target="_blank" rel="noreferrer" className="hover:text-[var(--text-primary)] transition-colors">
+          {profile.githubUrl && <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="hover:text-[var(--text-primary)] transition-colors">
             GitHub ↗
-          </a>
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-[var(--text-primary)] transition-colors">
+          </a>}
+          {profile.linkedinUrl && <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="hover:text-[var(--text-primary)] transition-colors">
             LinkedIn ↗
-          </a>
-          <a href="mailto:contact@saleh.dev" className="hover:text-[var(--text-primary)] transition-colors">
+          </a>}
+          {profile.emailAddress && <a href={`mailto:${profile.emailAddress}`} className="hover:text-[var(--text-primary)] transition-colors">
             Email ↗
-          </a>
+          </a>}
           <ThemeToggle />
         </div>
       </footer>

@@ -64,6 +64,9 @@ export const ProfilePartsFragmentDoc = gql`
   homeHobbiesFooter
   homeAiDescription
   homeAiFooter
+  githubUrl
+  linkedinUrl
+  emailAddress
   aboutParagraphs
   resumeLink
   certifications {

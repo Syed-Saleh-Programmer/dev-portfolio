@@ -237,6 +237,9 @@ var config_default = defineConfig({
           { type: "string", name: "homeHobbiesFooter", label: "Homepage Hobbies Footer" },
           { type: "string", name: "homeAiDescription", label: "Homepage AI Description", ui: { component: "textarea" } },
           { type: "string", name: "homeAiFooter", label: "Homepage AI Footer" },
+          { type: "string", name: "githubUrl", label: "GitHub URL" },
+          { type: "string", name: "linkedinUrl", label: "LinkedIn URL" },
+          { type: "string", name: "emailAddress", label: "Email Address" },
           {
             type: "string",
             name: "aboutParagraphs",

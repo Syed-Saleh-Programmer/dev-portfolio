@@ -53,6 +53,9 @@ fragment ProfileParts on Profile {
   homeHobbiesFooter
   homeAiDescription
   homeAiFooter
+  githubUrl
+  linkedinUrl
+  emailAddress
   aboutParagraphs
   resumeLink
   certifications {
