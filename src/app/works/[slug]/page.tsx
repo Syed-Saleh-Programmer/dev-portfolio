@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink, Code2, Image as ImageIcon } from "lucide-react
 import { GithubIcon } from "@/components/ui/icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TinaRichText } from "@/components/TinaRichText";
+import { WorkImageGallery } from "@/components/WorkImageGallery";
 import { getWork, getWorks } from "@/lib/tina";
 
 // Refresh content from Tina Cloud at most every 60 seconds (ISR).
@@ -142,28 +143,7 @@ export default async function WorkDetailPage({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-8">
-            {work.gallery.map((item, idx) => (
-              <div
-                key={idx}
-                className="group rounded-3xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)] transition-all duration-300 p-4 sm:p-6 shadow-xl"
-              >
-                <div className="rounded-2xl overflow-hidden bg-[var(--bg-subtle)] border border-[var(--border-subtle)] mb-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.image}
-                    alt={item.caption || `Product screenshot ${idx + 1}`}
-                    className="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-500"
-                  />
-                </div>
-                {item.caption && (
-                  <p className="text-sm font-sans text-[var(--text-secondary)] leading-relaxed px-2">
-                    {item.caption}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+          <WorkImageGallery items={work.gallery} title={work.title} />
         </section>
       )}
 
